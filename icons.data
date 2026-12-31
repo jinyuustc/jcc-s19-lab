@@ -1,0 +1,562 @@
+{
+ "bow": [
+  "反曲之弓",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1002.png"
+ ],
+ "tear": [
+  "女神之泪",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1004.png"
+ ],
+ "belt": [
+  "巨人腰带",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1007.png"
+ ],
+ "gloves": [
+  "拳套",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1009.png"
+ ],
+ "rod": [
+  "无用大棒",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1003.png"
+ ],
+ "sword": [
+  "暴风之剑",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1001.png"
+ ],
+ "cloak": [
+  "负极斗篷",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1006.png"
+ ],
+ "vest": [
+  "锁子甲",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/1005.png"
+ ],
+ "crownguard": [
+  "冕卫",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/crownguard.png"
+ ],
+ "last_whisper": [
+  "最后的轻语",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png"
+ ],
+ "vow": [
+  "圣盾使的誓约",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2023.png"
+ ],
+ "steadfast": [
+  "坚定之心",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/nightharvester.png"
+ ],
+ "edge_of_night": [
+  "夜之锋刃",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2005.png"
+ ],
+ "archangel": [
+  "大天使之杖",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2017.png"
+ ],
+ "giant_slayer": [
+  "巨人捕手",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2046.png"
+ ],
+ "dragon_claw": [
+  "巨龙之爪",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2031.png"
+ ],
+ "flail": [
+  "强袭者的链枷",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/strikersflail.png"
+ ],
+ "visage": [
+  "振奋盔甲",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png"
+ ],
+ "sterak": [
+  "斯特拉克的挑战护手",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/steraksgage.png"
+ ],
+ "infinity": [
+  "无尽之刃",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png"
+ ],
+ "sunfire": [
+  "日炎斗篷",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2329.png"
+ ],
+ "shojin": [
+  "朔极之矛",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png"
+ ],
+ "bramble": [
+  "棘刺背心",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2054.png"
+ ],
+ "hand": [
+  "正义之手",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2039.png"
+ ],
+ "deathblade": [
+  "锐利之刃",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2045.png"
+ ],
+ "quicksilver": [
+  "水银",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2041.png"
+ ],
+ "titan": [
+  "泰坦的坚决",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2052.png"
+ ],
+ "gunblade": [
+  "海克斯科技枪刃",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2003.png"
+ ],
+ "kraken": [
+  "海妖之怒",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/krakensfury.png"
+ ],
+ "deathcap": [
+  "班克斯的魔法帽",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2016.png"
+ ],
+ "warmog": [
+  "狂徒铠甲",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png"
+ ],
+ "gauntlet": [
+  "珠光护手",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png"
+ ],
+ "stoneplate": [
+  "石像鬼石板甲",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png"
+ ],
+ "ionic_spark": [
+  "离子火花",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2019.png"
+ ],
+ "thief": [
+  "秘法手套",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png"
+ ],
+ "red_buff": [
+  "红霸符",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2009.png"
+ ],
+ "nashor": [
+  "纳什之牙",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/nashorstooth.png"
+ ],
+ "morello": [
+  "莫雷洛秘典",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2020.png"
+ ],
+ "blue": [
+  "蓝霸符",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2222.png"
+ ],
+ "evenshroud": [
+  "薄暮法袍",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png"
+ ],
+ "void_staff": [
+  "虚空之杖",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidstaff.png"
+ ],
+ "adaptive": [
+  "适应性头盔",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/adaptivehelm.png"
+ ],
+ "bloodthirster": [
+  "汲取剑",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2006.png"
+ ],
+ "rageblade": [
+  "鬼索的狂暴之刃",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png"
+ ],
+ "kda_emblem": [
+  "K/DA纹章",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/41908.png"
+ ],
+ "pentakill_emblem": [
+  "五杀乐队纹章",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/41909.png"
+ ],
+ "classical_emblem": [
+  "古典乐纹章",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/41902.png"
+ ],
+ "illbeats_emblem": [
+  "大触打击乐纹章",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/41905.png"
+ ],
+ "heartsteel": [
+  "心之钢纹章",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/41903.png"
+ ],
+ "rock_emblem": [
+  "摇滚恶魔纹章",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/41910.png"
+ ],
+ "beach_pop_emblem": [
+  "海之歌纹章",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/41901.png"
+ ],
+ "ionic_emblem": [
+  "离子火花纹章",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/41906.png"
+ ],
+ "frontman": [
+  "主唱纹章",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/41916.png"
+ ],
+ "prodigy_emblem": [
+  "天才纹章",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/41923.png"
+ ],
+ "bodyguard": [
+  "护卫纹章",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/41913.png"
+ ],
+ "arcanist_emblem": [
+  "法师纹章",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/41912.png"
+ ],
+ "slayer_emblem": [
+  "舞者纹章",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/41921.png"
+ ],
+ "swiftstriker": [
+  "迅击鼓手纹章",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/41922.png"
+ ],
+ "renegade_emblem": [
+  "非主流纹章",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/41920.png"
+ ],
+ "hitmaker_emblem": [
+  "音乐制作人纹章",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/41917.png"
+ ],
+ "juggernaut_emblem": [
+  "主宰纹章",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/41918.png"
+ ],
+ "jazz_emblem": [
+  "爵士乐纹章",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/41907.png"
+ ],
+ "true_damage_emblem": [
+  "真实伤害纹章",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/41911.png"
+ ],
+ "manager_emblem": [
+  "经纪人纹章",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/41919.png"
+ ],
+ "choreographer_emblem": [
+  "编舞师纹章",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/41914.png"
+ ],
+ "hyperpop_emblem": [
+  "高能流行纹章",
+  ""
+ ],
+ "infinity_force": [
+  "三相之力",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/3607.png"
+ ],
+ "zhonyas_paradox": [
+  "中娅悖论",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/3610.png"
+ ],
+ "lightshield_crest": [
+  "光盾徽章",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/lightshield_crest.png"
+ ],
+ "ludens_tempest": [
+  "卢登的激荡",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/luden_s_tempest.png"
+ ],
+ "moguls_mail": [
+  "大亨之铠",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/5004.png"
+ ],
+ "silvermere_dawn": [
+  "密银黎明",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/silvermere_dawn.png"
+ ],
+ "titanic_hydra": [
+  "巨型九头蛇",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/titanichydra.png"
+ ],
+ "lich_bane": [
+  "巫妖之祸",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/lich_bane.png"
+ ],
+ "cappa_juice": [
+  "帽子饮品",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/cappajuice.png"
+ ],
+ "hellfire_hatchet": [
+  "恶火小斧",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/hellfirehatchet.png"
+ ],
+ "gambler": [
+  "投机者之刃",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/5008.png"
+ ],
+ "seekers_armguard": [
+  "探索者的护臂",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/seeker_s_armguard.png"
+ ],
+ "statikk_shiv": [
+  "斯塔缇克电刃",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/statikkshiv.png"
+ ],
+ "wits_end": [
+  "智慧末刃",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/wit_s_end.png"
+ ],
+ "blighting_jewel": [
+  "枯萎珠宝",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/blighting_jewel.png"
+ ],
+ "deaths_defiance": [
+  "死亡之蔑",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/3609.png"
+ ],
+ "eternal_pact": [
+  "永恒契约",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/eternalpact.png"
+ ],
+ "rapid_firecannon": [
+  "疾射火炮",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/rapid_firecannon.png"
+ ],
+ "hullcrusher": [
+  "碎舰者",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2098.png"
+ ],
+ "horizon_focus": [
+  "视界专注",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/horizon_focus.png"
+ ],
+ "forbidden_idol": [
+  "禁忌雕像",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/forbidden_idol.png"
+ ],
+ "flickerblades": [
+  "纳沃利烁刃",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/flickerblade.png"
+ ],
+ "void_gauntlet": [
+  "虚空护手",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidgauntlet.png"
+ ],
+ "mittens": [
+  "连指手套",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/mittens.png"
+ ],
+ "gold_collector": [
+  "金币收集者",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/3603.png"
+ ],
+ "the_indomitable": [
+  "顽强不屈",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/theindomitable.png"
+ ],
+ "talisman_of_ascension": [
+  "飞升护符",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/talisman_of_ascension.png"
+ ],
+ "manazane": [
+  "魔蕴",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/3604.png"
+ ],
+ "fishbones": [
+  "鱼骨头",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/fishbones.png"
+ ],
+ "aegis_of_dusk": [
+  "黄昏圣盾",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/aegisofdusk.png"
+ ],
+ "aegis_of_dawn": [
+  "黎明圣盾",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/aegisofdawn.png"
+ ],
+ "dawncore": [
+  "黎明核心",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/dawncore.png"
+ ],
+ "radiant_crownguard": [
+  "光明版冕卫",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/royalcrownshield.png"
+ ],
+ "radiant_last_whisper": [
+  "光明版最后的轻语",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2575.png"
+ ],
+ "radiant_vow": [
+  "光明版圣盾使的誓约",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2566.png"
+ ],
+ "radiant_steadfast": [
+  "光明版坚定之心",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/midnightreaper.png"
+ ],
+ "radiant_edge_of_night": [
+  "光明版夜之锋刃",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2551.png"
+ ],
+ "radiant_archangel": [
+  "光明版大天使之杖",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2561.png"
+ ],
+ "radiant_giant_slayer": [
+  "光明版巨人捕手",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2583.png"
+ ],
+ "radiant_dragon_claw": [
+  "光明版巨龙之爪",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2572.png"
+ ],
+ "radiant_flail": [
+  "光明版强袭者的链枷",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/chainstriker.png"
+ ],
+ "radiant_visage": [
+  "光明版振奋盔甲",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/morespiritedvisage.png"
+ ],
+ "radiant_sterak": [
+  "光明版斯特拉克的挑战护手",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/steraksmegashield.png"
+ ],
+ "radiant_infinity": [
+  "光明版无尽之刃",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2548.png"
+ ],
+ "radiant_sunfire": [
+  "光明版日炎斗篷",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2571.png"
+ ],
+ "radiant_shojin": [
+  "光明版朔极之矛",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2550.png"
+ ],
+ "radiant_bramble": [
+  "光明版棘刺背心",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2569.png"
+ ],
+ "radiant_hand": [
+  "光明版正义之手",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2577.png"
+ ],
+ "radiant_deathblade": [
+  "光明版锐利之刃",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2582.png"
+ ],
+ "radiant_quicksilver": [
+  "光明版水银",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2579.png"
+ ],
+ "radiant_titan": [
+  "光明版泰坦的坚决",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2557.png"
+ ],
+ "radiant_gunblade": [
+  "光明版海克斯科技枪刃",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2549.png"
+ ],
+ "radiant_kraken": [
+  "光明版海妖之怒",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/torrentialmaelstrom.png"
+ ],
+ "radiant_deathcap": [
+  "光明版班克斯的魔法帽",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2560.png"
+ ],
+ "radiant_warmog": [
+  "光明版狂徒铠甲",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2574.png"
+ ],
+ "radiant_gauntlet": [
+  "光明版珠光护手",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2576.png"
+ ],
+ "radiant_stoneplate": [
+  "光明版石像鬼石板甲",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2570.png"
+ ],
+ "radiant_ionic_spark": [
+  "光明版离子火花",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2563.png"
+ ],
+ "radiant_thief": [
+  "光明版秘法手套",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2581.png"
+ ],
+ "radiant_red_buff": [
+  "光明版红霸符",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2554.png"
+ ],
+ "radiant_nashor": [
+  "光明版纳什之牙",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/thebaronsgift.png"
+ ],
+ "radiant_morello": [
+  "光明版莫雷洛秘典",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2564.png"
+ ],
+ "radiant_blue": [
+  "光明版蓝霸符",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2565.png"
+ ],
+ "radiant_evenshroud": [
+  "光明版薄暮法袍",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/equinox.png"
+ ],
+ "radiant_void_staff": [
+  "光明版虚空之杖",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/icathiasrevenge.png"
+ ],
+ "radiant_adaptive": [
+  "光明版适应性头盔",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/jakshotheprotean.png"
+ ],
+ "radiant_bloodthirster": [
+  "光明版汲取剑",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2552.png"
+ ],
+ "radiant_rageblade": [
+  "光明版鬼索的狂暴之刃",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2555.png"
+ ],
+ "randuins_omen": [
+  "兰顿之兆",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/3602.png"
+ ],
+ "zzrot_portal": [
+  "兹若特传送门",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2214.png"
+ ],
+ "zekes_herald": [
+  "基克的先驱",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2007.png"
+ ],
+ "chalice_of_power": [
+  "能量圣杯",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2124.png"
+ ],
+ "scroll_of_the_beast": [
+  "异兽绘卷",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/s19_scrollofthebeast.png"
+ ],
+ "horn": [
+  "巴德的旅者号角",
+  "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/s19_bardhorn.png"
+ ]
+}

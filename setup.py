@@ -23,6 +23,8 @@ if __name__=='__main__':
         patch(src/'src/client.data')
         subprocess.run(['cargo','build','--locked','--release','-p','s19sim'],cwd=src,check=True)
         ENGINE.mkdir(exist_ok=True)
+        shutil.copytree(src/'viewer/portraits',ENGINE/'viewer/portraits',dirs_exist_ok=True)
+        shutil.copy2(src/'viewer/NOTICE.md',ENGINE/'viewer/')
         for f in ['viewer/items.data','viewer/units.data','src/season/items.data','src/client.data','LICENSE','target/release/s19sim']:
             dest=ENGINE/f
             dest.parent.mkdir(exist_ok=True,parents=True)

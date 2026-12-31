@@ -36,6 +36,10 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
     def do_GET(self):
         if self.headers.get('Host')!=HOST:return self.send_error(403)
+        if self.path=='/icons':return self.send((ROOT/'icons.data').read_bytes())
+        if self.path.startswith('/unit/') and self.path[6:].isdigit() and len(self.path)<10:
+            f=ENGINE/'viewer/portraits'/(self.path[6:]+'.png')
+            if f.is_file():return self.send(f.read_bytes(),'image/png')
         if self.path=='/':return self.send((ROOT/'index.html').read_bytes(),'text/html')
         if self.path=='/data':return self.send(json.dumps([units,items]).encode())
         self.send_error(404)
