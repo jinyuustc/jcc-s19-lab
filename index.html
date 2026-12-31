@@ -23,13 +23,13 @@ img{object-fit:cover;width:34px;height:34px;border-radius:7px;vertical-align:mid
 @media(max-width:760px){.tile{height:60px}.tile b{font-size:9px}.token{font-size:12px}.token meter{height:6px}}
 </style>
 <main><header><div><small>S19　/　棱彩音乐盛典</small><h1>对战实验室</h1></div><div class="line"><button id="demo">示例阵容</button><button id="clear">清空</button><button id="run">开始模拟 →</button></div></header>
-<section style="margin-top:16px"><div class="line"><h2>对局设置</h2><select aria-label="回合" id="round" style="width:auto"></select><button id="reference">载入 2-1 对照局</button></div>
+<section style="margin-top:16px"><div class="line"><h2>对局设置</h2><select aria-label="回合" id="round" style="width:auto"></select><button id="reference">载入 2-1 对照局</button><button id="case31">载入 3-1 对照局</button></div>
 <div id="settings" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px"></div>
 <p>92 项战斗强化，另有 DD街区、一波带走俩仅作记录，赠装请手动佩戴，需满足各自触发条件。分贝预设仅用于已激活的大触打击乐，剩余点数由引擎分配。</p>
-<label>蓝方伊莉丝补石像鬼板甲时间（秒，0 为开局携带）<input id="plate" type="number" min="0" max="30" step="0.25"></label><p id="referenceNote" hidden>补装暂估 0.5 秒，可改 · 10 分贝生命。模型开局生命高于录像，差异待核实。原片约 23 秒，蓝方俄洛伊、德莱文存活。</p></section><article><section><div class="line"><strong style="color:#ffadba" id="red"></strong><small>后排在上</small></div><div id="field"></div><div class="line"><strong style="color:#8debd8" id="blue"></strong><small>后排在下</small></div><p>点空格上场，点棋子编辑。拖动可换位，星号旁数字为星级。</p></section>
+<label>蓝方伊莉丝补石像鬼板甲时间（秒，0 为开局携带）<input id="plate" type="number" min="0" max="30" step="0.25"></label><p id="note31" hidden>3-1 · 蓝方为录像下方，红方为上方。强化未知，站位按画面估算。约 30 秒进入加时，重点核对提伯斯与安妮的存活时间。</p><p id="referenceNote" hidden>补装暂估 0.5 秒，可改 · 10 分贝生命。模型开局生命高于录像，差异待核实。原片约 23 秒，蓝方俄洛伊、德莱文存活。</p></section><article><section><div class="line"><strong style="color:#ffadba" id="red"></strong><small>后排在上</small></div><div id="field"></div><div class="line"><strong style="color:#8debd8" id="blue"></strong><small>后排在下</small></div><p>点空格上场，点棋子编辑。拖动可换位，星号旁数字为星级。</p></section>
 <aside><h2 id="pos"></h2><label>上场棋子</label><div id="choose"></div><label>星级</label><div id="stars"></div><label>装备栏 · 最多三件</label><div id="gear"></div><button id="remove">移下棋子</button><div id="msg"></div></aside></article>
 <section id="results" hidden><h2 id="score"></h2><article><div><div class="line"><strong id="clock"></strong><select id="speed" aria-label="速度"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
-<div id="arena"></div><input id="time" type="range" min="0" aria-label="战斗进度"><div class="line"><button id="back">上一帧</button><button id="play">暂停</button><button id="next">下一帧</button><button id="finish">看终局</button></div>
+<div id="arena"></div><input id="time" type="range" min="0" aria-label="战斗进度"><div class="line"><button id="back">上一帧</button><button id="play">暂停</button><button id="next">下一帧</button><button id="ot">看加时</button><button id="finish">看终局</button></div>
 <div id="event"></div></div><div><h2>双方状态</h2><p>全场坐标从左上 A1 到右下 G8 · 当前 / 最大生命</p><div id="roster"></div></div></article><p id="stats"></p><div class="scroll"><table><thead><tr><th>秒</th><th>来源</th><th>目标</th><th>事件</th><th>扣血</th><th>盾吸收</th></tr></thead><tbody id="log"></tbody></table></div></section>
 <p>本地研究模型 · 19.1C + 金铲铲 19.19.4 部分属性 · 种子 0 · 结果仅供实验</p></main>
 <script type="module">
@@ -83,7 +83,9 @@ const aug=await(await fetch('/augments')).json()
 const tiers={economy:'经济',gift:'赠装',silver:'银',gold:'金',prismatic:'彩'}
 const sample={left:{2:[20,1,[]],3:[0,2,['stoneplate']],21:[37,1,[]]},right:{3:[2,1,[]],21:[1,1,['rageblade','bow']],22:[18,1,[]],23:[28,1,[]]},round:'2-1',left_mix:[10,0,0,0],left_augments:['trade_sector'],right_augments:['speedy_double_kill'],plate_tick:2,reference:true}
 $('reference').onclick=()=>{board=structuredClone(sample);side='left';cell=21;changed()}
+$('case31').onclick=()=>{board={"round": "3-1", "left": {"3": [4, 2, ["stoneplate"]], "9": [6, 2, []], "10": [26, 1, ["bow"]], "21": [28, 2, ["archangel", "tear"]], "22": [31, 1, []]}, "right": {"2": [47, 1, []], "3": [0, 2, []], "8": [15, 2, ["stoneplate"]], "10": [41, 1, []], "21": [12, 2, ["infinity", "rod"]]}, "case31": true};side='left';cell=21;changed()}
 function settings(){
+ $('note31').hidden=!board.case31
  $('referenceNote').hidden=!board.reference
  $('plate').value=(board.plate_tick||0)/4; $('plate').onchange=()=>{board.plate_tick=Math.max(0,Math.min(120,Math.round(4*Number($('plate').value))));changed()}
  const root=$('settings');root.replaceChildren()
@@ -198,7 +200,7 @@ function replay(frames,casts,hits,maxima){
  }
  function seek(v){cancelAnimationFrame(raf);playing=false;now=Math.min(end,Math.max(0,v));render()}
  $('play').onclick=()=>{if(playing)return seek(Math.floor(now));if(now>=end)now=0;prev=performance.now();playing=true;raf=requestAnimationFrame(step)}
- range.oninput=()=>seek(+range.value);$('finish').onclick=()=>seek(end)
+ range.oninput=()=>seek(+range.value);$('finish').onclick=()=>seek(end);$('ot').disabled=end<=120;$('ot').onclick=()=>seek(120)
  $('back').onclick=()=>seek(Math.floor(now)-1);$('next').onclick=()=>seek(Math.floor(now)+1)
  render();raf=requestAnimationFrame(step)
 }
