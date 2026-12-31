@@ -10,5 +10,15 @@ class Simulation(unittest.TestCase):
         score, ticks, _, casts, hits = result
         self.assertEqual((score, ticks, len(casts), len(hits)), (9,86,9,102))
 
+    def test_mix_and_augments(self):
+        case = dict(left={'2':[20,1,[]],'3':[0,2,['stoneplate']],'21':[37,1,[]]},
+                    right={'3':[2,1,[]],'21':[1,1,['rageblade','gloves']],'22':[18,1,[]],'23':[28,1,[]]},
+                    round='2-1', left_mix=[0,0,0,10])
+        first=simulate(case)[2][0]
+        self.assertEqual([x[1] for x in first[:3]], [1207,1679,750])
+        for side,i in [('left',0),('right',3)]:
+            alt=simulate({**case,side+'_augments':['tons_of_stats']})
+            self.assertGreater(alt[2][0][i][1],first[i][1])
+
 if __name__ == '__main__':
     unittest.main()

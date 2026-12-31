@@ -9,10 +9,19 @@ def read(p):return json.loads((ENGINE/p).read_bytes())
 labels=read('viewer/items.data')
 items={x['gear']:labels[x['id']-1][1] for x in read('src/season/items.data') if x.get('gear')}
 units=[[n[1],u['cost']] for n,u in zip(read('viewer/units.data'),read('src/client.data')['units'],strict=True)]
+augments=json.loads((ROOT/'augments.data').read_bytes())
 def simulate(d):
     doc=json.loads((ROOT/'example.json').read_bytes())
     b=doc['openings'][0]
     b['gear']=[]
+    b['round']=d.get('round','4-1')
+    for team in ('left','right'):
+        tags=d.get(team+'_augments',[])
+        if not isinstance(tags,list) or len(tags)>3 or any(t not in augments for t in tags):
+            raise ValueError('强化符文不受支持')
+        b[team+'_augments']=tags
+        if d.get(team+'_mix') is not None:
+            b[team+'_history']={'mix':d[team+'_mix']}
     for side in ['left','right']:
         b[side]=[]
         for c,(k,s,g) in d[side].items():
@@ -36,7 +45,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
     def do_GET(self):
         if self.headers.get('Host')!=HOST:return self.send_error(403)
-        if self.path=='/icons':return self.send((ROOT/'icons.data').read_bytes())
+        if self.path=='/augments':return self.send(json.dumps(augments).encode())
+        if self.path=='/icons' :return self.send((ROOT/'icons.data').read_bytes())
         if self.path.startswith('/unit/') and self.path[6:].isdigit() and len(self.path)<10:
             f=ENGINE/'viewer/portraits'/(self.path[6:]+'.png')
             if f.is_file():return self.send(f.read_bytes(),'image/png')

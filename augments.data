@@ -1,0 +1,370 @@
+{
+ "crit_rune": [
+  "暴击符文+",
+  "silver"
+ ],
+ "crit_rune_plus": [
+  "暴击符文+",
+  "silver"
+ ],
+ "punch_line": [
+  "爆梗重拳",
+  "silver"
+ ],
+ "glass_cannon": [
+  "玻璃大炮",
+  "silver"
+ ],
+ "glass_cannon_ii": [
+  "玻璃大炮 II",
+  "gold"
+ ],
+ "no_scout_no_pivot": [
+  "不侦察，不变阵",
+  "gold"
+ ],
+ "partial_ascension": [
+  "部分飞升",
+  "silver"
+ ],
+ "rock_all_nite": [
+  "彻夜摇滚",
+  "gold"
+ ],
+ "tons_of_stats": [
+  "成吨的属性",
+  "gold"
+ ],
+ "tons_of_stats_ii": [
+  "成吨的属性！",
+  "prismatic"
+ ],
+ "bite_marks": [
+  "齿痕",
+  "silver"
+ ],
+ "seraphims_staff": [
+  "炽天使之拥",
+  "gold"
+ ],
+ "submit_to_the_pit": [
+  "冲进舞池",
+  "gold"
+ ],
+ "urf": [
+  "厨神阿福",
+  "gold"
+ ],
+ "giant_and_mighty": [
+  "大而有力",
+  "prismatic"
+ ],
+ "sword_overflow": [
+  "大剑溢流",
+  "prismatic"
+ ],
+ "solo_plate": [
+  "单身板甲",
+  "gold"
+ ],
+ "electrocharge": [
+  "电火花",
+  "silver"
+ ],
+ "electrocharge_ii": [
+  "电火花 II",
+  "gold"
+ ],
+ "gilded_steel": [
+  "镀金钢铁",
+  "gold"
+ ],
+ "wand_overflow": [
+  "法杖溢流",
+  "prismatic"
+ ],
+ "ascension": [
+  "飞升",
+  "gold"
+ ],
+ "corrosion": [
+  "腐蚀",
+  "silver"
+ ],
+ "deadlier_caps": [
+  "更要命的帽子",
+  "prismatic"
+ ],
+ "deadlier_blades": [
+  "更要命的战刃",
+  "prismatic"
+ ],
+ "stakeholder_management": [
+  "股东大会",
+  "gold"
+ ],
+ "stakeholder_management_plus": [
+  "股东大会+",
+  "gold"
+ ],
+ "double_trouble": [
+  "好事成双",
+  "gold"
+ ],
+ "late_game_scaling": [
+  "后期收益",
+  "gold"
+ ],
+ "focused_fire": [
+  "集中火力",
+  "silver"
+ ],
+ "hold_the_line": [
+  "坚守防线",
+  "prismatic"
+ ],
+ "running_wild": [
+  "叫嚣着狂乱的极致",
+  "gold"
+ ],
+ "the_golden_dragon": [
+  "金霖龙",
+  "gold"
+ ],
+ "cooking_pot": [
+  "金色炊具",
+  "gold"
+ ],
+ "lifeguard_on_duty": [
+  "救生员值班中",
+  "gold"
+ ],
+ "spirit_of_redemption": [
+  "救赎盔甲",
+  "gold"
+ ],
+ "tibbers_i_cant_see_the_stage": [
+  "举高点，提伯斯！我看不到舞台",
+  "gold"
+ ],
+ "mad_science": [
+  "科学狂人",
+  "prismatic"
+ ],
+ "axe_crescendo": [
+  "狂斧渐强音",
+  "silver"
+ ],
+ "battle_of_the_bands": [
+  "乐队之战",
+  "gold"
+ ],
+ "cry_me_a_river": [
+  "泪流成河",
+  "gold"
+ ],
+ "soul_awakening": [
+  "灵魂唤醒",
+  "prismatic"
+ ],
+ "flexible": [
+  "灵活摇摆",
+  "prismatic"
+ ],
+ "barons_lair": [
+  "男爵幻域",
+  "prismatic"
+ ],
+ "espresso": [
+  "浓缩咖啡",
+  "gold"
+ ],
+ "strange_duet": [
+  "奇异二重奏",
+  "silver"
+ ],
+ "strange_duet_ii": [
+  "奇异二重奏 II",
+  "gold"
+ ],
+ "strange_duet_iii": [
+  "奇异二重奏 III",
+  "prismatic"
+ ],
+ "boxing_lessons": [
+  "拳击课程",
+  "silver"
+ ],
+ "legion_of_threes": [
+  "三幻神",
+  "gold"
+ ],
+ "infinity_protection": [
+  "三相庇护",
+  "gold"
+ ],
+ "management_track": [
+  "生涯规划",
+  "prismatic"
+ ],
+ "management_track_plus": [
+  "生涯规划+",
+  "prismatic"
+ ],
+ "our_hearts_aligned": [
+  "声浪高涨，心跳合拍",
+  "gold"
+ ],
+ "its_me_baby": [
+  "是我，宝贝！",
+  "gold"
+ ],
+ "arcane_viktory": [
+  "双城赢家",
+  "gold"
+ ],
+ "twin_guardians": [
+  "双子守护神",
+  "silver"
+ ],
+ "fourcing": [
+  "四之力",
+  "gold"
+ ],
+ "hes_electric": [
+  "他是电 他是光",
+  "silver"
+ ],
+ "sweet_treats": [
+  "甜点",
+  "prismatic"
+ ],
+ "dancin_n_prancin": [
+  "我又蹦又唱",
+  "silver"
+ ],
+ "rare_collection": [
+  "稀有珍藏",
+  "gold"
+ ],
+ "dig_on_this": [
+  "洗耳恭听",
+  "gold"
+ ],
+ "small_squad": [
+  "小分队",
+  "gold"
+ ],
+ "heart_of_steel": [
+  "心之钢",
+  "gold"
+ ],
+ "celestial_blessing": [
+  "星界赐福",
+  "silver"
+ ],
+ "celestial_blessing_ii": [
+  "星界赐福 II",
+  "gold"
+ ],
+ "celestial_blessing_iii": [
+  "星界赐福 III",
+  "prismatic"
+ ],
+ "armed_and_generous": [
+  "悬枪济世",
+  "gold"
+ ],
+ "belt_overflow": [
+  "腰带溢流",
+  "prismatic"
+ ],
+ "light_up_the_sky": [
+  "夜空正被点亮",
+  "gold"
+ ],
+ "plot_armor": [
+  "应急护盾",
+  "gold"
+ ],
+ "makeshift_armor": [
+  "应急护甲",
+  "silver"
+ ],
+ "makeshift_armor_ii": [
+  "应急护甲 II",
+  "gold"
+ ],
+ "group_hug": [
+  "拥抱",
+  "silver"
+ ],
+ "group_hug_ii": [
+  "拥抱 II",
+  "gold"
+ ],
+ "cybernetic_uplink": [
+  "源计划上行链路",
+  "gold"
+ ],
+ "cybernetic_implants": [
+  "源计划植入",
+  "gold"
+ ],
+ "immortalized_in_theater": [
+  "在剧院中永生",
+  "gold"
+ ],
+ "fighter_flight": [
+  "战斗机编队",
+  "silver"
+ ],
+ "fighter_flight_ii": [
+  "战斗机编队 II",
+  "gold"
+ ],
+ "healing_orbs": [
+  "治疗法球",
+  "silver"
+ ],
+ "healing_orbs_ii": [
+  "治疗法球 II",
+  "gold"
+ ],
+ "jeweled_lotus": [
+  "珠光莲花",
+  "gold"
+ ],
+ "jeweled_lotus_ii": [
+  "珠光莲花 II",
+  "prismatic"
+ ],
+ "verticality": [
+  "纵深",
+  "silver"
+ ],
+ "verticality_ii": [
+  "纵深 II",
+  "gold"
+ ],
+ "verticality_iii": [
+  "纵深 III",
+  "prismatic"
+ ],
+ "cursed_crown": [
+  "诅咒冠冕",
+  "prismatic"
+ ],
+ "find_your_center": [
+  "C位的觉悟",
+  "silver"
+ ],
+ "the_drop": [
+  "Drop",
+  "silver"
+ ],
+ "the_drop_ii": [
+  "Drop II",
+  "gold"
+ ]
+}

@@ -23,12 +23,15 @@ img{object-fit:cover;width:34px;height:34px;border-radius:7px;vertical-align:mid
 @media(max-width:760px){.tile{height:60px}.tile b{font-size:9px}.token{font-size:12px}.token meter{height:6px}}
 </style>
 <main><header><div><small>S19　/　棱彩音乐盛典</small><h1>对战实验室</h1></div><div class="line"><button id="demo">示例阵容</button><button id="clear">清空</button><button id="run">开始模拟 →</button></div></header>
-<article><section><div class="line"><strong style="color:#ffadba" id="red"></strong><small>后排在上</small></div><div id="field"></div><div class="line"><strong style="color:#8debd8" id="blue"></strong><small>后排在下</small></div><p>点空格上场，点棋子编辑。拖动可换位，星号旁数字为星级。</p></section>
+<section style="margin-top:16px"><div class="line"><h2>对局设置</h2><select aria-label="回合" id="round" style="width:auto"></select><button id="reference">载入 2-1 对照局</button></div>
+<div id="settings" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px"></div>
+<p>仅列出 92 项战斗强化，需满足各自触发条件。分贝预设仅用于已激活的大触打击乐，剩余点数由引擎分配。</p>
+<p id="referenceNote" hidden>录像推测阵容 · 强化未知，默认留空。金币分配为假设。原片约 23 秒，蓝方俄洛伊、德莱文存活。</p></section><article><section><div class="line"><strong style="color:#ffadba" id="red"></strong><small>后排在上</small></div><div id="field"></div><div class="line"><strong style="color:#8debd8" id="blue"></strong><small>后排在下</small></div><p>点空格上场，点棋子编辑。拖动可换位，星号旁数字为星级。</p></section>
 <aside><h2 id="pos"></h2><label>上场棋子</label><div id="choose"></div><label>星级</label><div id="stars"></div><label>装备栏 · 最多三件</label><div id="gear"></div><button id="remove">移下棋子</button><div id="msg"></div></aside></article>
 <section id="results" hidden><h2 id="score"></h2><article><div><div class="line"><strong id="clock"></strong><select id="speed" aria-label="速度"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
 <div id="arena"></div><input id="time" type="range" min="0" aria-label="战斗进度"><div class="line"><button id="back">上一帧</button><button id="play">暂停</button><button id="next">下一帧</button><button id="finish">看终局</button></div>
 <div id="event"></div></div><div><h2>双方状态</h2><p>全场坐标从左上 A1 到右下 G8 · 血条相对初始值</p><div id="roster"></div></div></article><p id="stats"></p><div class="scroll"><table><thead><tr><th>秒</th><th>来源</th><th>目标</th><th>事件</th><th>扣血</th><th>盾吸收</th></tr></thead><tbody id="log"></tbody></table></div></section>
-<p>本地研究模型 · 19.1C + 金铲铲 19.19.4 部分属性 · 4-1 回合 · 种子 0 · 结果仅供实验</p></main>
+<p>本地研究模型 · 19.1C + 金铲铲 19.19.4 部分属性 · 种子 0 · 结果仅供实验</p></main>
 <script type="module">
 const $=id=>document.getElementById(id),[units,items]=await(await fetch('/data')).json()
 const initial=()=>({left:{3:[74,1,['titan']],24:[11,2,['shojin']]},right:{3:[0,2,['bramble']],24:[43,1,['rageblade']]}})
@@ -41,7 +44,7 @@ const pic=(src,n)=>src?'<img draggable="false" loading="lazy" referrerpolicy="no
 const face=k=>pic('/unit/'+k,units[k][0]),icon=k=>pic(icons[k][1],icons[k][0])
 const kit=u=>'<span class="kit">'+u[2].map(icon).join('')+'</span>'
 const library=Object.entries(items).map(([k,n])=>[k,icons[k][0],n+' '+k])
-function picker(parent,placeholder,choices,selected,choose,hero=false){
+function picker(parent,placeholder,choices,selected,choose,hero=false,perk=false){
  const box=document.createElement('div'),q=document.createElement('input'),menu=document.createElement('div')
  box.className='pick';menu.className='menu';menu.hidden=true
  q.type='search';q.placeholder=placeholder;q.setAttribute('aria-label',placeholder);q.autocomplete='off'
@@ -54,7 +57,7 @@ function picker(parent,placeholder,choices,selected,choose,hero=false){
    rows.sort((a,b)=>Number(b[1].startsWith(term))-Number(a[1].startsWith(term)))
    for(let [k,n,a] of rows){
      let btn=document.createElement('button')
-     btn.innerHTML=(hero?face(k):icon(k))+'<span>'+n+'</span><small>'+(hero?a+'费':items[k]===n?'':items[k])+'</small>'
+     btn.innerHTML=perk?'<small>'+a+'</small>'+n:(hero?face(k):icon(k))+'<span>'+n+'</span><small>'+(hero?a+'费':items[k]===n?'':items[k])+'</small>'
      btn.onclick=()=>choose(k);menu.append(btn)
    }
    if(!rows.length)menu.textContent='没有匹配项，试试更短的关键词'
@@ -76,6 +79,38 @@ function picker(parent,placeholder,choices,selected,choose,hero=false){
  if(!hero&&selected){let clear=document.createElement('button');clear.textContent='×';clear.title='卸下'+icons[selected][0];clear.onclick=()=>choose(null);box.append(clear)}
  parent.append(box)
 }
+const aug=await(await fetch('/augments')).json()
+const tiers={silver:'银',gold:'金',prismatic:'彩'}
+const sample={left:{2:[20,1,[]],3:[0,2,['stoneplate']],21:[37,1,[]]},right:{3:[2,1,[]],21:[1,1,['rageblade','gloves']],22:[18,1,[]],23:[28,1,[]]},round:'2-1',left_mix:[0,0,0,10],reference:true}
+$('reference').onclick=()=>{board=structuredClone(sample);side='left';cell=21;changed()}
+function settings(){
+ $('referenceNote').hidden=!board.reference
+ const root=$('settings');root.replaceChildren()
+ const round=$('round');round.value=board.round||'4-1'
+ round.onchange=()=>{board.round=round.value;changed()}
+ for(const team of ['left','right']){
+  const box=document.createElement('div'),key=team+'_augments',mix=team+'_mix'
+  box.innerHTML='<b>'+name(team)+'方强化</b>'
+  root.append(box)
+  let tags=board[key]||[]
+  for(const tag of tags){
+    const b=document.createElement('button')
+    b.textContent=aug[tag][0]+' ×';b.onclick=()=>{board[key]=tags.filter(t=>t!==tag);changed()};box.append(b)
+  }
+  if(tags.length<3){
+    let list=Object.entries(aug).filter(([k])=>!tags.includes(k)).map(([k,[n,t]])=>[k,n,tiers[t]])
+    picker(box,'搜索战斗强化 · '+tags.length+'/3',list,null,k=>{board[key]=tags.concat(k);changed()},false,true)
+  }
+  const select=document.createElement('select')
+  select.setAttribute('aria-label',name(team)+'方大触打击乐')
+  const presets=[null,[10,0,0,0],[0,10,0,0],[0,0,10,0],[0,0,0,10]]
+  ;['大触打击乐 · 引擎默认','10 分贝 · 生命','10 分贝 · 物理','10 分贝 · 法术','10 分贝 · 金币'].forEach((n,i)=>select.add(new Option(n,i)))
+  select.value=presets.findIndex(x=>JSON.stringify(x)===JSON.stringify(board[mix]||null))
+  select.onchange=()=>{board[mix]=presets[+select.value];changed()};box.append(select)
+ }
+}
+for(let stage=2;stage<=8;stage++)for(let r of [1,2,3,5,6])$('round').add(new Option(stage+'-'+r,stage+'-'+r))
+
 function editor(u){
  const h=$('choose');h.replaceChildren()
  picker(h,'搜索或浏览棋子',units.map(([n,c],i)=>[i,n,c]),u?.[0],k=>{if(k!==u?.[0]){board[side][cell]=[k,1,[]];changed()}},true)
@@ -166,7 +201,7 @@ function replay(frames,casts,hits){
  $('back').onclick=()=>seek(Math.floor(now)-1);$('next').onclick=()=>seek(Math.floor(now)+1)
  render();raf=requestAnimationFrame(step)
 }
-function draw(){
+function draw(){settings();
  $('field').replaceChildren()
  for(let r=0;r<8;r++){
  let row=document.createElement('div');row.className='row';$('field').append(row)
