@@ -3,6 +3,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0b111b;color:#ecf1fa;font:14px/1.6 system-ui}main{max-width:1100px;margin:auto;padding:24px}header,.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 h1,h2,p{margin:0}h1{font-size:25px}h2{font-size:17px}small,p{color:#99acc5}small{letter-spacing:1px}section,aside{background:#121d2c;border:1px solid #253247;border-radius:16px;padding:19px}article{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin:18px 0}button,select,input{background:#1b2a3e;color:inherit;border:1px solid #32445c;border-radius:8px;padding:9px;font:inherit;cursor:pointer}button:hover,select:hover{border-color:#91dad7}button:disabled{opacity:.45}select,input{width:100%;margin:5px 0}label{display:block;margin-top:14px;color:#acbcd3}#run{background:#66e0cf;color:#092b32;font-weight:750;padding:11px 24px}#field{padding-right:4%;margin:12px 0}.row{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:4px 0}.row:nth-child(even){transform:translateX(5%)}.row:nth-child(4){margin-bottom:18px}.tile{min-width:0;height:54px;padding:0 1px;color:#7187a3;font-size:12px}.ally{background:#173a42;color:#93f6df}.enemy{background:#402736;color:#ffb5bb}.tile b{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.selected{outline:2px solid #ffcf77;outline-offset:1px}.hot{background:#ffe1a6;color:#281d08}#results{margin-bottom:18px}.scroll{overflow:auto;max-height:350px}table{width:100%;text-align:left;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:7px;border-bottom:1px solid #29374a;white-space:nowrap}th{position:sticky;top:0;background:#162235;color:#aac1dc}#msg{color:#ffd892;margin:8px 0}#results h2{color:#80e7d5}#stars{display:flex;gap:5px;margin-top:8px}#stars button{flex:1}#remove{margin-top:15px} @media(max-width:760px){main{padding:10px}article{grid-template-columns:1fr}section,aside{padding:12px}.tile{font-size:11px}h1{font-size:21px}}
+.slot{display:grid;grid-template-columns:1.2fr 1fr;gap:0 6px}.slot>*{min-width:0}.slot input{cursor:text}.slot div{grid-column:1/-1;max-height:148px;overflow:auto;color:#acbcd3}.slot div button{width:100%;text-align:left;padding:6px 10px}.slot div button:first-child{color:#93f6df}
 </style>
 <main><header><div><small>S19　/　棱彩音乐盛典</small><h1>对战实验室</h1></div><div class="line"><button id="demo">示例阵容</button><button id="clear">清空</button><button id="run">开始模拟 →</button></div></header>
 <article><section><div class="line"><strong style="color:#ffadba" id="red"></strong><small>后排在上</small></div><div id="field"></div><div class="line"><strong style="color:#8debd8" id="blue"></strong><small>后排在下</small></div><p>点空格上场，点棋子编辑。拖动可换位，星号旁数字为装备数。</p></section>
@@ -37,7 +38,39 @@ function draw(){
  let u=current();$('pos').textContent=name(side)+'方 '+coord(cell)+'　'+(u?units[u[0]][0]:'空位');$('filter').value='';options()
  $('stars').replaceChildren();$('gear').replaceChildren();$('remove').disabled=!u
  for(let i=1;i<=3;i++){let b=document.createElement('button');b.textContent='★'.repeat(i);b.disabled=!u;if(u?.[1]===i)b.className='hot';b.onclick=()=>{u[1]=i;changed()};$('stars').append(b)}
- for(let i=0;i<3;i++){let g=document.createElement('select');g.setAttribute('aria-label','装备'+(i+1));g.add(new Option('空装备栏 '+(i+1),''));for(let [k,n] of Object.entries(items))g.add(new Option(n,k));g.disabled=!u;g.value=u?.[2][i]||'';g.onchange=()=>{u[2][i]=g.value;u[2]=u[2].filter(Boolean);changed()};$('gear').append(g)}
+ for(let i=0;i<3;i++){
+   const slot=i+1,box=document.createElement('div'),q=document.createElement('input'),
+     g=document.createElement('select'),list=document.createElement('div')
+   box.className='slot'
+   q.type='search';q.placeholder='搜索装备 '+slot;q.autocomplete='off'
+   q.setAttribute('aria-label',q.placeholder)
+   g.setAttribute('aria-label','装备'+slot)
+   g.add(new Option('空装备栏 '+slot,''))
+   for(const [k,n] of Object.entries(items))g.add(new Option(n,k))
+   g.disabled=q.disabled=!u;g.value=u?.[2][i]||''
+   function equip(k){
+     u[2][i]=k;u[2]=u[2].filter(Boolean);changed()
+   }
+   g.onchange=()=>equip(g.value)
+   function search(){
+     list.replaceChildren()
+     const term=q.value.trim().toLowerCase()
+     if(!term)return
+     for(const [k,n] of Object.entries(items)){
+       if(!n.toLowerCase().includes(term)&&!k.includes(term))continue
+       const btn=document.createElement('button')
+       btn.textContent=n;btn.onclick=()=>equip(k);list.append(btn)
+     }
+     if(!list.childElementCount)list.textContent='没有匹配的装备'
+   }
+   q.oninput=search
+   q.onkeydown=e=>{
+     if(e.isComposing)return
+     if(e.key==='Escape'){q.value='';search()}
+     if(e.key==='Enter'){e.preventDefault();list.querySelector('button')?.click()}
+   }
+   box.append(g,q,list);$('gear').append(box)
+ }
 }
 $('filter').oninput=options;$('hero').onchange=e=>{if(e.target.value!==''){board[side][cell]=[+e.target.value,1,[]];changed()}}
 $('remove').onclick=()=>{delete board[side][cell];changed()}
