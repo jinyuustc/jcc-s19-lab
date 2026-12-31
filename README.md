@@ -28,6 +28,10 @@ macOS 也可以双击 `启动.command`。首次安装从 GitHub 下载固定版�
 
 ## 版本与复现
 
-依赖 [HayatoKanee/tft-s19-sim](https://github.com/HayatoKanee/tft-s19-sim/tree/c2856c45a23456cce6ed61591aa67625d52704ae) 的 calibrated 模型、中文标签和装备映射，使用 Apache-2.0。安装时仅在本地修改 client.data，保留上游许可证。根据[金铲铲英雄图鉴](https://jcc.qq.com/#/hero) 19.19.4 校准韦鲁斯法力上限、蒙多医生双抗、厄斐琉斯和厄运小姐攻击力。其余规则沿用 19.1C 实验模型。名称匹配不保证效果相同。
+依赖 [HayatoKanee/tft-s19-sim](https://github.com/HayatoKanee/tft-s19-sim/tree/c2856c45a23456cce6ed61591aa67625d52704ae) 的 calibrated 模型、中文标签和装备映射，使用 Apache-2.0。安装时在本地修改 client.data 和部分 Rust 源码，保留上游许可证。根据[金铲铲英雄图鉴](https://jcc.qq.com/#/hero) 19.19.4 校准韦鲁斯法力上限、蒙多医生双抗、厄斐琉斯和厄运小姐攻击力。其余规则沿用 19.1C 实验模型。名称匹配不保证效果相同。
 
 运行 `python3 test_lab.py` 验证示例。提交差异案例请附版本、双方站位、装备、星级及第一个不同的事件时间。
+
+## 生命上限校准
+
+更新后需重跑 python3 setup.py 并重启。health_patch.py 支持战中补石像鬼板甲、逐帧生命上限和伊莉丝变身主唱加成。对照局补装暂估 0.5 秒。无额外分贝生命的隔离测试预期 1564 → 1679 → 2237。10 分贝生命预设仍高于录像。

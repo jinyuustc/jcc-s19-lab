@@ -26,11 +26,11 @@ img{object-fit:cover;width:34px;height:34px;border-radius:7px;vertical-align:mid
 <section style="margin-top:16px"><div class="line"><h2>对局设置</h2><select aria-label="回合" id="round" style="width:auto"></select><button id="reference">载入 2-1 对照局</button></div>
 <div id="settings" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px"></div>
 <p>92 项战斗强化，另有 DD街区、一波带走俩仅作记录，赠装请手动佩戴，需满足各自触发条件。分贝预设仅用于已激活的大触打击乐，剩余点数由引擎分配。</p>
-<p id="referenceNote" hidden>录像基准 · 10 分贝生命。模型开局生命高于录像，差异待核实。原片约 23 秒，蓝方俄洛伊、德莱文存活。</p></section><article><section><div class="line"><strong style="color:#ffadba" id="red"></strong><small>后排在上</small></div><div id="field"></div><div class="line"><strong style="color:#8debd8" id="blue"></strong><small>后排在下</small></div><p>点空格上场，点棋子编辑。拖动可换位，星号旁数字为星级。</p></section>
+<label>蓝方伊莉丝补石像鬼板甲时间（秒，0 为开局携带）<input id="plate" type="number" min="0" max="30" step="0.25"></label><p id="referenceNote" hidden>补装暂估 0.5 秒，可改 · 10 分贝生命。模型开局生命高于录像，差异待核实。原片约 23 秒，蓝方俄洛伊、德莱文存活。</p></section><article><section><div class="line"><strong style="color:#ffadba" id="red"></strong><small>后排在上</small></div><div id="field"></div><div class="line"><strong style="color:#8debd8" id="blue"></strong><small>后排在下</small></div><p>点空格上场，点棋子编辑。拖动可换位，星号旁数字为星级。</p></section>
 <aside><h2 id="pos"></h2><label>上场棋子</label><div id="choose"></div><label>星级</label><div id="stars"></div><label>装备栏 · 最多三件</label><div id="gear"></div><button id="remove">移下棋子</button><div id="msg"></div></aside></article>
 <section id="results" hidden><h2 id="score"></h2><article><div><div class="line"><strong id="clock"></strong><select id="speed" aria-label="速度"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
 <div id="arena"></div><input id="time" type="range" min="0" aria-label="战斗进度"><div class="line"><button id="back">上一帧</button><button id="play">暂停</button><button id="next">下一帧</button><button id="finish">看终局</button></div>
-<div id="event"></div></div><div><h2>双方状态</h2><p>全场坐标从左上 A1 到右下 G8 · 血条相对初始值</p><div id="roster"></div></div></article><p id="stats"></p><div class="scroll"><table><thead><tr><th>秒</th><th>来源</th><th>目标</th><th>事件</th><th>扣血</th><th>盾吸收</th></tr></thead><tbody id="log"></tbody></table></div></section>
+<div id="event"></div></div><div><h2>双方状态</h2><p>全场坐标从左上 A1 到右下 G8 · 当前 / 最大生命</p><div id="roster"></div></div></article><p id="stats"></p><div class="scroll"><table><thead><tr><th>秒</th><th>来源</th><th>目标</th><th>事件</th><th>扣血</th><th>盾吸收</th></tr></thead><tbody id="log"></tbody></table></div></section>
 <p>本地研究模型 · 19.1C + 金铲铲 19.19.4 部分属性 · 种子 0 · 结果仅供实验</p></main>
 <script type="module">
 const $=id=>document.getElementById(id),[units,items]=await(await fetch('/data')).json()
@@ -81,10 +81,11 @@ function picker(parent,placeholder,choices,selected,choose,hero=false,perk=false
 }
 const aug=await(await fetch('/augments')).json()
 const tiers={economy:'经济',gift:'赠装',silver:'银',gold:'金',prismatic:'彩'}
-const sample={left:{2:[20,1,[]],3:[0,2,['stoneplate']],21:[37,1,[]]},right:{3:[2,1,[]],21:[1,1,['rageblade','bow']],22:[18,1,[]],23:[28,1,[]]},round:'2-1',left_mix:[10,0,0,0],left_augments:['trade_sector'],right_augments:['speedy_double_kill'],reference:true}
+const sample={left:{2:[20,1,[]],3:[0,2,['stoneplate']],21:[37,1,[]]},right:{3:[2,1,[]],21:[1,1,['rageblade','bow']],22:[18,1,[]],23:[28,1,[]]},round:'2-1',left_mix:[10,0,0,0],left_augments:['trade_sector'],right_augments:['speedy_double_kill'],plate_tick:2,reference:true}
 $('reference').onclick=()=>{board=structuredClone(sample);side='left';cell=21;changed()}
 function settings(){
  $('referenceNote').hidden=!board.reference
+ $('plate').value=(board.plate_tick||0)/4; $('plate').onchange=()=>{board.plate_tick=Math.max(0,Math.min(120,Math.round(4*Number($('plate').value))));changed()}
  const root=$('settings');root.replaceChildren()
  const round=$('round');round.value=board.round||'4-1'
  round.onchange=()=>{board.round=round.value;changed()}
@@ -122,7 +123,7 @@ function editor(u){
  }
 }
 let raf=0
-function replay(frames,casts,hits){
+function replay(frames,casts,hits,maxima){
  cancelAnimationFrame(raf)
  const team=['left','right'].flatMap(s=>Object.entries(board[s]).map(([c,u])=>({s,u,c:+c})))
  const end=frames.length-1,range=$('time'),arena=$('arena'),roster=$('roster')
@@ -170,8 +171,8 @@ function replay(frames,casts,hits){
        el.firstElementChild.innerHTML=done&&a?face(a.u[0])+kit(a.u):String(i+1)
        last[i]=done
      }
-     el.lastElementChild.value=Math.min(1,hp/max[i])
-     info[i].textContent='ABCDEFG'[p%7]+(1+Math.floor(p/7))+' · '+(dead?'阵亡 0':hp+' HP')
+     const ceiling=maxima?.[t]?.[i]||max[i];el.lastElementChild.value=Math.min(1,hp/ceiling)
+     info[i].textContent='ABCDEFG'[p%7]+(1+Math.floor(p/7))+' · '+(dead?'阵亡 0':hp+'/'+ceiling+' HP')
      el.title=info[i].textContent
    }
    rays.replaceChildren()
@@ -227,13 +228,13 @@ $('run').onclick=async()=>{
  let res=await fetch('/run',{method:'POST',body:JSON.stringify(board)}),d=await res.json()
  if(v!==version)return
  if(!res.ok)throw Error(d)
- let [score,t,frames,casts,hits]=d,actors=['left','right'].flatMap(s=>Object.entries(board[s]).map(([c,u])=>name(s)+coord(+c)+' '+units[u[0]][0]))
+ let [score,t,frames,casts,hits,maxima]=d,actors=['left','right'].flatMap(s=>Object.entries(board[s]).map(([c,u])=>name(s)+coord(+c)+' '+units[u[0]][0]))
  let actor=i=>actors[i]||'召唤物 '+i
  $('score').textContent=(score>0?'蓝方胜':score<0?'红方胜':'平局')+'　'+t/4+' 秒'
  $('stats').textContent=casts.length+' 次施法 · '+hits.length+' 条伤害记录　｜　编号按初始站位标记'
  let rows=[...casts.map(([t,i,j])=>[t,actor(i),actor(j),'施法','—','—']),...hits.map(([,t,i,j,k,,shield,hp])=>[t,actor(i),actor(j),({attack:'普攻',spell:'技能',effect:'效果'})[k]||k,hp,shield])]
  $('log').replaceChildren();for(let [t,...r] of rows.sort((a,b)=>a[0]-b[0])){let tr=$('log').insertRow();for(let x of [t/4,...r])tr.insertCell().textContent=x}
- $('results').hidden=false;replay(frames,casts,hits);$('msg').textContent=$('score').textContent;$('results').scrollIntoView({behavior:'smooth'})
+ $('results').hidden=false;replay(frames,casts,hits,maxima);$('msg').textContent=$('score').textContent;$('results').scrollIntoView({behavior:'smooth'})
  }catch(e){$('msg').textContent='模拟失败，检查双方阵容与装备。'+e.message}finally{$('run').disabled=false}
 }
 draw()

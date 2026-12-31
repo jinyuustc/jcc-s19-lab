@@ -7,7 +7,7 @@ class Simulation(unittest.TestCase):
                     right={'3':[0,2,['bramble']], '24':[43,1,['rageblade']]})
         result = simulate(case)
         self.assertEqual(result, simulate(case))
-        score, ticks, _, casts, hits = result
+        score, ticks, _, casts, hits, maxima = result
         self.assertEqual((score, ticks, len(casts), len(hits)), (9,86,9,102))
 
     def test_mix_and_augments(self):
@@ -19,6 +19,9 @@ class Simulation(unittest.TestCase):
         self.assertEqual(simulate(labeled),simulate(case))
         other=simulate(dict(case,left_mix=[0,0,0,10]))[2][0]
         self.assertGreater(first[2][1],other[2][1])
+        # Isolate Frontman from the separately disputed decibel modifier.
+        trace=simulate(dict(case,left_mix=[0,0,0,10],plate_tick=2))
+        self.assertEqual(sorted(set(row[1] for row in trace[5])), [1564,1679,2237])
         for side,i in [('left',0),('right',3)]:
             alt=simulate({**case,side+'_augments':['tons_of_stats']})
             self.assertGreater(alt[2][0][i][1],first[i][1])

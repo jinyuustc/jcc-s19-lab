@@ -21,6 +21,8 @@ if __name__=='__main__':
             t.extractall(tmp,filter='data')
         src=next(Path(tmp).glob('*/Cargo.toml')).parent
         patch(src/'src/client.data')
+        from health_patch import apply
+        apply(src)
         subprocess.run(['cargo','build','--locked','--release','-p','s19sim'],cwd=src,check=True)
         ENGINE.mkdir(exist_ok=True)
         shutil.copytree(src/'viewer/portraits',ENGINE/'viewer/portraits',dirs_exist_ok=True)

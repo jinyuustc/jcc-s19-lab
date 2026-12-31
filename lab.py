@@ -32,6 +32,14 @@ def simulate(d):
             b[side].append([k,s,int(c)])
             b['gear'] += [dict(side=side,cell=int(c),item=i) for i in g]
         assert b[side]
+    tick=d.get('plate_tick',0)
+    if tick:
+        if type(tick)!=int or not 1<=tick<=120:raise ValueError('板甲时间超出范围')
+        for item in b['gear']:
+            if item['side']=='left' and item['item']=='stoneplate' and d['left'][str(item['cell'])][0]==0:
+                b['gear'].remove(item)
+                b['gear_events']=[dict(item,tick=tick)]
+                break
     with tempfile.TemporaryDirectory() as td:
         p=Path(td)/'case.json'
         p.write_text(json.dumps(doc))
