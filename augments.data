@@ -360,11 +360,11 @@
   "silver"
  ],
  "the_drop": [
-  "Drop",
+  "爆点 I",
   "silver"
  ],
  "the_drop_ii": [
-  "Drop II",
+  "爆点 II",
   "gold"
  ],
  "trade_sector": [
@@ -374,5 +374,17 @@
  "speedy_double_kill": [
   "一波带走俩",
   "gift"
+ ],
+ "pandora": [
+  "潘多拉的装备",
+  "economy"
+ ],
+ "cheat_code": [
+  "作弊码",
+  "economy"
+ ],
+ "windfall": [
+  "获得21金币",
+  "economy"
  ]
 }

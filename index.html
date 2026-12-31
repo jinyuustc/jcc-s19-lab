@@ -25,8 +25,8 @@ img{object-fit:cover;width:34px;height:34px;border-radius:7px;vertical-align:mid
 <main><header><div><small>S19　/　棱彩音乐盛典</small><h1>对战实验室</h1></div><div class="line"><button id="demo">示例阵容</button><button id="clear">清空</button><button id="run">开始模拟 →</button></div></header>
 <section style="margin-top:16px"><div class="line"><h2>对局设置</h2><select aria-label="回合" id="round" style="width:auto"></select><button id="reference">载入 2-1 对照局</button><button id="case31">载入 3-1 对照局</button><button id="case42">载入 4-2 对照局</button></div>
 <div id="settings" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px"></div>
-<p>92 项战斗强化，另有 DD街区、一波带走俩仅作记录，赠装请手动佩戴，需满足各自触发条件。分贝预设仅用于已激活的大触打击乐，剩余点数由引擎分配。</p>
-<label>蓝方伊莉丝补石像鬼板甲时间（秒，0 为开局携带）<input id="plate" type="number" min="0" max="30" step="0.25"></label><p id="note42" hidden>4-2 · 下方蓝队 6 人，上方红队 8 人。实战红方胜。格位按录像估算，未配强化和中途新增装备。重点对照莉莉娅绕行方向和凯尔输出。</p><p id="note31" hidden>3-1 · 蓝方为录像下方，红方为上方。实战红方胜，站位按画面估算。约 30 秒进入加时，重点核对提伯斯与安妮的存活时间。</p><p id="referenceNote" hidden>补装暂估 0.5 秒，可改 · 10 分贝生命。模型开局生命高于录像，差异待核实。原片约 23 秒，蓝方俄洛伊、德莱文存活。</p></section><article><section><div class="line"><strong style="color:#ffadba" id="red"></strong><small>后排在上</small></div><div id="field"></div><div class="line"><strong style="color:#8debd8" id="blue"></strong><small>后排在下</small></div><p>点空格上场，点棋子编辑。拖动可换位，星号旁数字为星级。</p></section>
+<p>92 项战斗强化，经济与赠装类仅作记录，赠装请手动佩戴，需满足各自触发条件。分贝预设仅用于已激活的大触打击乐，剩余点数由引擎分配。</p>
+<details><summary>战中补装时间（秒，0 为开局携带）</summary><label>蓝方伊莉丝 · 石像鬼板甲<input id="plate" type="number" min="0" max="30" step="0.25"></label><label>红方卡尔萨斯 · 莫雷洛秘典<input id="book" type="number" min="0" max="30" step="0.25"></label><label>红方希瓦娜 · 汲取剑<input id="drink" type="number" min="0" max="30" step="0.25"></label></details><p id="note42" hidden>4-2 · 下方蓝队 6 人，上方红队 8 人。实战红方胜。格位按录像估算，爆点暂按 II。死歌 1 秒补鬼书，龙女约 3 秒补汲取剑。重点对照莉莉娅绕行方向和凯尔输出。</p><p id="note31" hidden>3-1 · 蓝方为录像下方，红方为上方。实战红方胜，站位按画面估算。约 30 秒进入加时，重点核对提伯斯与安妮的存活时间。</p><p id="referenceNote" hidden>补装暂估 0.5 秒，可改 · 10 分贝生命。模型开局生命高于录像，差异待核实。原片约 23 秒，蓝方俄洛伊、德莱文存活。</p></section><article><section><div class="line"><strong style="color:#ffadba" id="red"></strong><small>后排在上</small></div><div id="field"></div><div class="line"><strong style="color:#8debd8" id="blue"></strong><small>后排在下</small></div><p>点空格上场，点棋子编辑。拖动可换位，星号旁数字为星级。</p></section>
 <aside><h2 id="pos"></h2><label>上场棋子</label><div id="choose"></div><label>星级</label><div id="stars"></div><label>装备栏 · 最多三件</label><div id="gear"></div><button id="remove">移下棋子</button><div id="msg"></div></aside></article>
 <section id="results" hidden><h2 id="score"></h2><article><div><div class="line"><strong id="clock"></strong><select id="speed" aria-label="速度"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
 <div id="arena"></div><input id="time" type="range" min="0" aria-label="战斗进度"><div class="line"><button id="back">上一帧</button><button id="play">暂停</button><button id="next">下一帧</button><button id="ot">看加时</button><button id="finish">看终局</button></div>
@@ -84,12 +84,16 @@ const tiers={economy:'经济',gift:'赠装',silver:'银',gold:'金',prismatic:'�
 const sample={left:{2:[20,1,[]],3:[0,2,['stoneplate']],21:[37,1,[]]},right:{3:[2,1,[]],21:[1,1,['rageblade','bow']],22:[18,1,[]],23:[28,1,[]]},round:'2-1',left_mix:[10,0,0,0],left_augments:['trade_sector'],right_augments:['speedy_double_kill'],plate_tick:2,reference:true}
 $('reference').onclick=()=>{board=structuredClone(sample);side='left';cell=21;changed()}
 $('case31').onclick=()=>{board={"round": "3-1", "left": {"3": [4, 2, ["stoneplate"]], "9": [6, 2, []], "10": [26, 1, ["bow"]], "21": [28, 2, ["archangel", "tear"]], "22": [31, 1, []]}, "right": {"2": [47, 1, []], "3": [0, 2, []], "8": [15, 2, ["stoneplate"]], "10": [41, 1, []], "21": [12, 2, ["infinity", "rod"]]}, "left_augments":["trade_sector"],"right_augments":["late_game_scaling"],"case31": true};side='left';cell=21;changed()}
-$('case42').onclick=()=>{board={"round": "4-2", "left": {"3": [4, 2, ["stoneplate"]], "8": [21, 2, []], "9": [6, 3, []], "10": [26, 2, ["archangel", "titan", "bloodthirster"]], "21": [28, 2, ["archangel", "tear"]], "22": [31, 2, []]}, "right": {"1": [68, 1, []], "2": [20, 1, []], "3": [61, 1, []], "4": [53, 1, []], "5": [8, 1, []], "21": [57, 2, ["void_staff", "titan", "rageblade"]], "22": [22, 2, []], "26": [48, 1, []]}, "case42": true};side='left';cell=9;changed()}
+$('case42').onclick=()=>{board={"round": "4-2", "left": {"3": [4, 2, ["stoneplate"]], "8": [21, 2, []], "9": [6, 3, []], "10": [26, 2, ["archangel", "titan", "bloodthirster"]], "21": [28, 2, ["archangel", "tear"]], "22": [31, 2, []]}, "right": {"1": [68, 1, []], "2": [20, 1, []], "3": [61, 1, ["bloodthirster"]], "4": [53, 1, []], "5": [8, 1, []], "21": [57, 2, ["void_staff", "titan", "rageblade"]], "22": [22, 2, ["morello"]], "26": [48, 1, []]}, "case42": true,"book_tick":4,"drink_tick":12,"left_augments":["trade_sector","pandora","urf"],"right_augments":["cheat_code","windfall","the_drop_ii"]};side='left';cell=9;changed()}
 function settings(){
  $('note42').hidden=!board.case42
  $('note31').hidden=!board.case31
  $('referenceNote').hidden=!board.reference
- $('plate').value=(board.plate_tick||0)/4; $('plate').onchange=()=>{board.plate_tick=Math.max(0,Math.min(120,Math.round(4*Number($('plate').value))));changed()}
+ for(const id of ['plate','book','drink']){
+   const field=id+'_tick'
+   $(id).value=(board[field]||0)/4
+   $(id).onchange=()=>{board[field]=Math.max(0,Math.min(120,Math.round(4*Number($(id).value))));changed()}
+ }
  const root=$('settings');root.replaceChildren()
  const round=$('round');round.value=board.round||'4-1'
  round.onchange=()=>{board.round=round.value;changed()}
@@ -130,6 +134,11 @@ let raf=0
 function replay(frames,casts,hits,maxima){
  cancelAnimationFrame(raf)
  const team=['left','right'].flatMap(s=>Object.entries(board[s]).map(([c,u])=>({s,u,c:+c})))
+ const delayed=[]
+ for(const [s,k,item,tick] of [['left',0,'stoneplate',board.plate_tick],['right',22,'morello',board.book_tick],['right',61,'bloodthirster',board.drink_tick]]){
+   const i=team.findIndex(a=>a.s===s&&a.u[0]===k&&a.u[2].includes(item))
+   if(i>=0&&tick)delayed.push([i,team[i].u[2].indexOf(item),tick])
+ }
  const end=frames.length-1,range=$('time'),arena=$('arena'),roster=$('roster')
  range.max=end;range.value=0;arena.replaceChildren();roster.replaceChildren()
  const xy=p=>[100*((p%7)+.5+Math.floor(p/7)%2*.5)/7.5,100*(Math.floor(p/7)+.5)/8]
@@ -156,6 +165,10 @@ function replay(frames,casts,hits,maxima){
    const t=Math.floor(now),frame=frames[t],done=t===end
    range.value=t;$('clock').textContent=(t/4).toFixed(2)+' / '+end/4+' 秒'
    $('play').textContent=playing?'暂停':done?'重播':'播放'
+   for(const [i,slot,tick] of delayed){
+     const visible=t>=tick&&frames[tick]?.[i]?.[1]>0
+     roster.children[i].querySelector('.kit').children[slot].hidden=!visible
+   }
    const occupied=new Set(frame.filter(f=>f&&f[1]>0).map(f=>f[0]))
    for(let i=0;i<count;i++){
      let a=team[i],el=tokens[i],f=frame[i]
@@ -173,6 +186,7 @@ function replay(frames,casts,hits,maxima){
      el.classList.toggle('casting',casts.some(c=>c[0]===t&&c[1]===i))
      if(done!==last[i]){
        el.firstElementChild.innerHTML=done&&a?face(a.u[0])+kit(a.u):String(i+1)
+       if(done)for(const [idx,slot] of delayed)if(idx===i)el.querySelector('.kit').children[slot].hidden=roster.children[i].querySelector('.kit').children[slot].hidden
        last[i]=done
      }
      const ceiling=maxima?.[t]?.[i]||max[i];el.lastElementChild.value=Math.min(1,hp/ceiling)

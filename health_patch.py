@@ -16,4 +16,4 @@ def apply(root):
                 heal = 0''')
     edit('combat.rs','true, model, inputs, Some(Ledger::default())','true, model, inputs, Some(Ledger { maxima: Some(vec![]), ..Default::default() })')
     edit('evaluate.rs','&log.casts, hits),','&log.casts, hits, &log.maxima),')
-    edit('study/timed.rs','Gear::Visage | Gear::Morello','Gear::Stoneplate | Gear::Visage | Gear::Morello')
+    edit('study/timed.rs','Gear::Visage | Gear::Morello','Gear::Bloodthirster | Gear::Stoneplate | Gear::Visage | Gear::Morello')

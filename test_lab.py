@@ -26,5 +26,16 @@ class Simulation(unittest.TestCase):
             alt=simulate({**case,side+'_augments':['tons_of_stats']})
             self.assertGreater(alt[2][0][i][1],first[i][1])
 
+    def test_timed_42(self):
+        import json
+        from pathlib import Path
+        line=next(line for line in Path(__file__).with_name('index.html').read_text().splitlines() if line.startswith("$('case42').onclick"))
+        case=json.loads(line.split('board=',1)[1].split(';side=',1)[0])
+        replay=simulate(case)
+        self.assertLess(replay[0],0)
+        self.assertEqual(replay[5][3][12],replay[5][0][12])
+        self.assertGreater(replay[5][4][12],replay[5][3][12])
+        self.assertNotEqual(simulate(dict(case,drink_tick=0)),replay)
+
 if __name__ == '__main__':
     unittest.main()
