@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S19 · 对战实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b111b;color:#ecf1fa;font:14px/1.6 system-ui}main{max-width:1100px;margin:auto;padding:24px}header,.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:25px}h2{font-size:17px}small,p{color:#99acc5}small{letter-spacing:1px}section,aside{background:#121d2c;border:1px solid #253247;border-radius:16px;padding:19px}article{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin:18px 0}button,select,input{background:#1b2a3e;color:inherit;border:1px solid #32445c;border-radius:8px;padding:9px;font:inherit;cursor:pointer}button:hover,select:hover{border-color:#91dad7}button:disabled{opacity:.45}select,input{width:100%;margin:5px 0}label{display:block;margin-top:14px;color:#acbcd3}#run{background:#66e0cf;color:#092b32;font-weight:750;padding:11px 24px}#field{padding-right:4%;margin:12px 0}.row{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:4px 0}.row:nth-child(even){transform:translateX(5%)}.row:nth-child(4){margin-bottom:18px}.tile{min-width:0;height:54px;padding:0 1px;color:#7187a3;font-size:12px}.ally{background:#173a42;color:#93f6df}.enemy{background:#402736;color:#ffb5bb}.tile b{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.selected{outline:2px solid #ffcf77;outline-offset:1px}.hot{background:#ffe1a6;color:#281d08}#results{margin-bottom:18px}.scroll{overflow:auto;max-height:350px}table{width:100%;text-align:left;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:7px;border-bottom:1px solid #29374a;white-space:nowrap}th{position:sticky;top:0;background:#162235;color:#aac1dc}#msg{color:#ffd892;margin:8px 0}#results h2{color:#80e7d5}#stars{display:flex;gap:5px;margin-top:8px}#stars button{flex:1}#remove{margin-top:15px} @media(max-width:760px){main{padding:10px}article{grid-template-columns:1fr}section,aside{padding:12px}.tile{font-size:11px}h1{font-size:21px}}
+</style>
+<main><header><div><small>S19　/　棱彩音乐盛典</small><h1>对战实验室</h1></div><div class="line"><button id="demo">示例阵容</button><button id="clear">清空</button><button id="run">开始模拟 →</button></div></header>
+<article><section><div class="line"><strong style="color:#ffadba" id="red"></strong><small>后排在上</small></div><div id="field"></div><div class="line"><strong style="color:#8debd8" id="blue"></strong><small>后排在下</small></div><p>点空格上场，点棋子编辑。拖动可换位，星号旁数字为装备数。</p></section>
+<aside><h2 id="pos"></h2><label for="filter">搜索棋子</label><input id="filter" placeholder="输入中文名过滤列表"><select aria-label="上场棋子" id="hero"></select><label>星级</label><div id="stars"></div><label>装备栏 · 最多三件</label><div id="gear"></div><button id="remove">移下棋子</button><div id="msg"></div></aside></article>
+<section id="results" hidden><h2 id="score"></h2><p id="stats"></p><div class="scroll"><table><thead><tr><th>秒</th><th>来源</th><th>目标</th><th>事件</th><th>扣血</th><th>盾吸收</th></tr></thead><tbody id="log"></tbody></table></div></section>
+<p>本地研究模型 · 19.1C + 金铲铲 19.19.4 部分属性 · 4-1 回合 · 种子 0 · 结果仅供实验</p></main>
+<script type="module">
+const $=id=>document.getElementById(id),[units,items]=await(await fetch('/data')).json()
+const initial=()=>({left:{3:[74,1,['titan']],24:[11,2,['shojin']]},right:{3:[0,2,['bramble']],24:[43,1,['rageblade']]}})
+let board=JSON.parse(localStorage.getItem('s19.v1')||'null')||initial(),side='left',cell=24,drag,version=0
+const name=s=>s==='left'?'蓝':'红',coord=c=>'ABCDEFG'[c%7]+(1+Math.floor(c/7))
+const current=()=>board[side][cell]
+function changed(){version++;localStorage.setItem('s19.v1',JSON.stringify(board));$('results').hidden=true;$('msg').textContent='';draw()}
+function options(){
+ let q=$('filter').value.trim(),h=$('hero'); h.replaceChildren(new Option('选择上场棋子',''))
+ units.forEach(([n,c],i)=>{if(n.includes(q))h.add(new Option(c+'费 · '+n,i))})
+ h.value=current()?.[0]??''
+}
+function draw(){
+ $('field').replaceChildren()
+ for(let r=0;r<8;r++){
+ let row=document.createElement('div');row.className='row';$('field').append(row)
+ for(let j=0;j<7;j++){
+ let p=r*7+j,s=p<28?'right':'left',c=p<28?27-p:p-28,u=board[s][c],b=document.createElement('button')
+ b.className='tile '+(u?s==='left'?'ally':'enemy':'')+(s===side&&cell===c?' selected':'')
+ b.textContent='＋';b.title=name(s)+coord(c)
+ if(u){b.innerHTML='<b>'+units[u[0]][0]+'</b>'+'★'.repeat(u[1])+' · '+u[2].length;b.title+=' '+u[2].map(i=>items[i]).join(' ')}
+ b.onclick=()=>{side=s;cell=c;draw()};b.draggable=!!u;b.ondragstart=e=>{drag=[s,c];e.dataTransfer.setData('text/plain',c)}
+ b.ondragover=e=>e.preventDefault();b.ondrop=e=>{e.preventDefault();if(!drag)return;let [a,d]=drag;if(a===s&&d===c)return;let v=board[a][d];if(!v)return;if(u)board[a][d]=u;else delete board[a][d];board[s][c]=v;side=s;cell=c;drag=null;changed()};b.ondragend=()=>drag=null;row.append(b)
+ }}
+ $('red').textContent='红方 · '+Object.keys(board.right).length+' 人';$('blue').textContent='蓝方 · '+Object.keys(board.left).length+' 人'
+ let u=current();$('pos').textContent=name(side)+'方 '+coord(cell)+'　'+(u?units[u[0]][0]:'空位');$('filter').value='';options()
+ $('stars').replaceChildren();$('gear').replaceChildren();$('remove').disabled=!u
+ for(let i=1;i<=3;i++){let b=document.createElement('button');b.textContent='★'.repeat(i);b.disabled=!u;if(u?.[1]===i)b.className='hot';b.onclick=()=>{u[1]=i;changed()};$('stars').append(b)}
+ for(let i=0;i<3;i++){let g=document.createElement('select');g.setAttribute('aria-label','装备'+(i+1));g.add(new Option('空装备栏 '+(i+1),''));for(let [k,n] of Object.entries(items))g.add(new Option(n,k));g.disabled=!u;g.value=u?.[2][i]||'';g.onchange=()=>{u[2][i]=g.value;u[2]=u[2].filter(Boolean);changed()};$('gear').append(g)}
+}
+$('filter').oninput=options;$('hero').onchange=e=>{if(e.target.value!==''){board[side][cell]=[+e.target.value,1,[]];changed()}}
+$('remove').onclick=()=>{delete board[side][cell];changed()}
+$('demo').onclick=()=>{board=initial();side='left';cell=24;changed()}
+$('clear').onclick=()=>{board={left:{},right:{}};changed()}
+$('run').onclick=async()=>{
+ let v=version;$('run').disabled=true;$('msg').textContent='计算中…'
+ try{
+ let res=await fetch('/run',{method:'POST',body:JSON.stringify(board)}),d=await res.json()
+ if(v!==version)return
+ if(!res.ok)throw Error(d)
+ let [score,t,frames,casts,hits]=d,actors=['left','right'].flatMap(s=>Object.entries(board[s]).map(([c,u])=>name(s)+coord(+c)+' '+units[u[0]][0]))
+ let actor=i=>actors[i]||'召唤物 '+i
+ $('score').textContent=(score>0?'蓝方胜':score<0?'红方胜':'平局')+'　'+t/4+' 秒'
+ $('stats').textContent=casts.length+' 次施法 · '+hits.length+' 条伤害记录　｜　编号按初始站位标记'
+ let rows=[...casts.map(([t,i,j])=>[t,actor(i),actor(j),'施法','—','—']),...hits.map(([,t,i,j,k,,shield,hp])=>[t,actor(i),actor(j),({attack:'普攻',spell:'技能',effect:'效果'})[k]||k,hp,shield])]
+ $('log').replaceChildren();for(let [t,...r] of rows.sort((a,b)=>a[0]-b[0])){let tr=$('log').insertRow();for(let x of [t/4,...r])tr.insertCell().textContent=x}
+ $('results').hidden=false;$('msg').textContent=$('score').textContent;$('results').scrollIntoView({behavior:'smooth'})
+ }catch(e){$('msg').textContent='模拟失败，检查双方阵容与装备。'+e.message}finally{$('run').disabled=false}
+}
+draw()
+</script></html>

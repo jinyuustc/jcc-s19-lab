@@ -1,0 +1,21 @@
+{
+  "patch": "19.1C",
+  "seeds": 1,
+  "openings": [
+    {
+      "id": "lab",
+      "video": "synthetic",
+      "lobby": 1,
+      "round": "4-1",
+      "frame": 0,
+      "split": "development",
+      "left": [],
+      "right": [],
+      "gear": [],
+      "review": "Local study",
+      "limitations": [
+        "Approximate model"
+      ]
+    }
+  ]
+}

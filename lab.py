@@ -1,0 +1,53 @@
+import json,subprocess,tempfile,webbrowser,os
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+from pathlib import Path
+from setup import ROOT,ENGINE
+HOST='127.0.0.1:8919'
+exe=next((ENGINE/'target'/m/'s19sim' for m in ['release','debug'] if (ENGINE/'target'/m/'s19sim').exists()),None)
+if not exe: raise SystemExit('请先执行 python3 setup.py')
+def read(p):return json.loads((ENGINE/p).read_bytes())
+labels=read('viewer/items.data')
+items={x['gear']:labels[x['id']-1][1] for x in read('src/season/items.data') if x.get('gear')}
+units=[[n[1],u['cost']] for n,u in zip(read('viewer/units.data'),read('src/client.data')['units'],strict=True)]
+def simulate(d):
+    doc=json.loads((ROOT/'example.json').read_bytes())
+    b=doc['openings'][0]
+    b['gear']=[]
+    for side in ['left','right']:
+        b[side]=[]
+        for c,(k,s,g) in d[side].items():
+            assert 0<=int(c)<28 and type(k)==int and 0<=k<len(units) and type(s)==int and 1<=s<=3
+            assert isinstance(g,list) and len(g)<=3 and all(i in items for i in g)
+            b[side].append([k,s,int(c)])
+            b['gear'] += [dict(side=side,cell=int(c),item=i) for i in g]
+        assert b[side]
+    with tempfile.TemporaryDirectory() as td:
+        p=Path(td)/'case.json'
+        p.write_text(json.dumps(doc))
+        r=subprocess.run([exe,'measure','calibrated',p],capture_output=True,timeout=12)
+        if r.returncode: raise ValueError(r.stderr.decode()[:180])
+        return json.loads(r.stdout)
+class Handler(BaseHTTPRequestHandler):
+    def send(self,data,kind='application/json',code=200):
+        self.send_response(code)
+        self.send_header('Content-Type',kind+'; charset=utf-8')
+        self.send_header('Cache-Control','no-store')
+        self.end_headers()
+        self.wfile.write(data)
+    def do_GET(self):
+        if self.headers.get('Host')!=HOST:return self.send_error(403)
+        if self.path=='/':return self.send((ROOT/'index.html').read_bytes(),'text/html')
+        if self.path=='/data':return self.send(json.dumps([units,items]).encode())
+        self.send_error(404)
+    def do_POST(self):
+        if self.path!='/run' or self.headers.get('Host')!=HOST or self.headers.get('Origin')!='http://'+HOST:return self.send_error(403)
+        try:
+            n=int(self.headers['Content-Length'])
+            if not 0<n<16000:raise ValueError()
+            result=simulate(json.loads(self.rfile.read(n)))
+        except Exception as e:return self.send(json.dumps(str(e) or '请检查双方阵容').encode(),code=400)
+        self.send(json.dumps(result).encode())
+if __name__=='__main__':
+    with ThreadingHTTPServer(('127.0.0.1',8919),Handler) as srv:
+        if not os.getenv('NO_OPEN'):webbrowser.open('http://'+HOST)
+        srv.serve_forever()
