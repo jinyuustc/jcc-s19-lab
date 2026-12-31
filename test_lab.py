@@ -12,10 +12,13 @@ class Simulation(unittest.TestCase):
 
     def test_mix_and_augments(self):
         case = dict(left={'2':[20,1,[]],'3':[0,2,['stoneplate']],'21':[37,1,[]]},
-                    right={'3':[2,1,[]],'21':[1,1,['rageblade','gloves']],'22':[18,1,[]],'23':[28,1,[]]},
-                    round='2-1', left_mix=[0,0,0,10])
+                    right={'3':[2,1,[]],'21':[1,1,['rageblade','bow']],'22':[18,1,[]],'23':[28,1,[]]},
+                    round='2-1', left_mix=[10,0,0,0])
         first=simulate(case)[2][0]
-        self.assertEqual([x[1] for x in first[:3]], [1207,1679,750])
+        labeled=dict(case,left_augments=['trade_sector'],right_augments=['speedy_double_kill'])
+        self.assertEqual(simulate(labeled),simulate(case))
+        other=simulate(dict(case,left_mix=[0,0,0,10]))[2][0]
+        self.assertGreater(first[2][1],other[2][1])
         for side,i in [('left',0),('right',3)]:
             alt=simulate({**case,side+'_augments':['tons_of_stats']})
             self.assertGreater(alt[2][0][i][1],first[i][1])

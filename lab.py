@@ -15,11 +15,13 @@ def simulate(d):
     b=doc['openings'][0]
     b['gear']=[]
     b['round']=d.get('round','4-1')
+    b['augments']=[]
     for team in ('left','right'):
         tags=d.get(team+'_augments',[])
         if not isinstance(tags,list) or len(tags)>3 or any(t not in augments for t in tags):
             raise ValueError('强化符文不受支持')
-        b[team+'_augments']=tags
+        b['augments'].append([augments[t][0]+' ('+t+')' for t in tags])
+        b[team+'_augments']=[t for t in tags if augments[t][1] not in ('economy','gift')]
         if d.get(team+'_mix') is not None:
             b[team+'_history']={'mix':d[team+'_mix']}
     for side in ['left','right']:

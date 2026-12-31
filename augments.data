@@ -366,5 +366,13 @@
  "the_drop_ii": [
   "Drop II",
   "gold"
+ ],
+ "trade_sector": [
+  "DD街区",
+  "economy"
+ ],
+ "speedy_double_kill": [
+  "一波带走俩",
+  "gift"
  ]
 }
