@@ -23,6 +23,8 @@ if __name__=='__main__':
         patch(src/'src/client.data')
         from health_patch import apply
         apply(src)
+        from timing_patch import apply as apply_timing
+        apply_timing(src)
         subprocess.run(['cargo','build','--locked','--release','-p','s19sim'],cwd=src,check=True)
         ENGINE.mkdir(exist_ok=True)
         shutil.copytree(src/'viewer/portraits',ENGINE/'viewer/portraits',dirs_exist_ok=True)

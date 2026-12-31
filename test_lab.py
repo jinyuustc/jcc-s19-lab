@@ -8,7 +8,25 @@ class Simulation(unittest.TestCase):
         result = simulate(case)
         self.assertEqual(result, simulate(case))
         score, ticks, _, casts, hits, maxima = result
-        self.assertEqual((score, ticks, len(casts), len(hits)), (9,86,9,102))
+        self.assertEqual((score, ticks, len(casts), sum(h[4]!='effect' for h in hits)), (9,86,9,102))
+        self.assertEqual(sum(h[4]=='effect' for h in hits),11)
+
+    def test_notes_and_pulses(self):
+        case=dict(round='3-1',
+            left={'3':[4,2,['stoneplate']],'9':[6,2,[]],'10':[26,1,['bow']],
+                  '21':[28,2,['archangel','tear']],'22':[31,1,[]]},
+            right={'2':[47,1,[]],'3':[0,2,[]],'8':[15,2,['stoneplate']],
+                   '10':[41,1,[]],'21':[12,2,['infinity','rod']]})
+        _,_,frames,casts,hits,_=simulate(case)
+        times=[t for t,i,_ in casts if i==3]
+        self.assertGreaterEqual(len(times),5)
+        for a,b in zip(times[:4],times[1:5]):
+            self.assertTrue(24 <= b-a <= 26)
+        t=times[0]
+        self.assertEqual([f[3][3] for f in frames[t:t+8]], [0]*6+[1,8])
+        pulses=[h for h in hits if h[2]==0 and h[4]=='effect']
+        self.assertTrue(pulses)
+        self.assertTrue(all(h[0]==h[1] and h[1]%4==0 for h in pulses))
 
     def test_mix_and_augments(self):
         case = dict(left={'2':[20,1,[]],'3':[0,2,['stoneplate']],'21':[37,1,[]]},

@@ -30,7 +30,7 @@ img{object-fit:cover;width:34px;height:34px;border-radius:7px;vertical-align:mid
 <aside><h2 id="pos"></h2><label>上场棋子</label><div id="choose"></div><label>星级</label><div id="stars"></div><label>装备栏 · 最多三件</label><div id="gear"></div><button id="remove">移下棋子</button><div id="msg"></div></aside></article>
 <section id="results" hidden><h2 id="score"></h2><article><div><div class="line"><strong id="clock"></strong><select id="speed" aria-label="速度"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
 <div id="arena"></div><input id="time" type="range" min="0" aria-label="战斗进度"><div class="line"><button id="back">上一帧</button><button id="play">暂停</button><button id="next">下一帧</button><button id="ot">看加时</button><button id="finish">看终局</button></div>
-<div id="event"></div></div><div><h2>双方状态</h2><p>全场坐标从左上 A1 到右下 G8 · 生命与法力（当前 / 上限）</p><div id="roster"></div></div></article><p id="stats"></p><div class="scroll"><table><thead><tr><th>秒</th><th>来源</th><th>目标</th><th>事件</th><th>扣血</th><th>盾吸收</th></tr></thead><tbody id="log"></tbody></table></div></section>
+<div id="event"></div></div><div><h2>双方状态</h2><p>全场坐标从左上 A1 到右下 G8 · 生命与法力（当前 / 上限）</p><div id="roster"></div></div></article><p id="stats"></p><details><summary>全场伤害汇总（按显示伤害排序）</summary><div class="scroll"><table><thead><tr><th>棋子</th><th>普攻</th><th>技能</th><th>被动与其他效果</th><th>合计</th></tr></thead><tbody id="totals"></tbody></table></div></details><div class="scroll"><table><thead><tr><th>秒</th><th>来源</th><th>目标</th><th>事件</th><th>扣血</th><th>盾吸收</th></tr></thead><tbody id="log"></tbody></table></div></section>
 <p>本地研究模型 · 19.1C + 金铲铲 19.19.4 部分属性 · 种子 0 · 结果仅供实验</p></main>
 <script type="module">
 const $=id=>document.getElementById(id),[units,items]=await(await fetch('/data')).json()
@@ -250,6 +250,18 @@ $('run').onclick=async()=>{
  let actor=i=>actors[i]||'召唤物 '+i
  $('score').textContent=(score>0?'蓝方胜':score<0?'红方胜':'平局')+'　'+t/4+' 秒'
  $('stats').textContent=casts.length+' 次施法 · '+hits.length+' 条伤害记录　｜　编号按初始站位标记'
+ const totals=new Map()
+ for(const [,,i,,kind,value] of hits){
+   if(!totals.has(i))totals.set(i,{attack:0,spell:0,effect:0,total:0})
+   const r=totals.get(i)
+   r[kind==='attack'||kind==='effect'?kind:'spell']+=value
+   r.total+=value
+ }
+ $('totals').replaceChildren()
+ for(const [i,r] of [...totals].sort((a,b)=>b[1].total-a[1].total)){
+   const row=$('totals').insertRow()
+   for(const x of [actor(i),r.attack,r.spell,r.effect,r.total])row.insertCell().textContent=x
+ }
  let rows=[...casts.map(([t,i,j])=>[t,actor(i),actor(j),'施法','—','—']),...hits.map(([,t,i,j,k,,shield,hp])=>[t,actor(i),actor(j),({attack:'普攻',spell:'技能',effect:'效果'})[k]||k,hp,shield])]
  $('log').replaceChildren();for(let [t,...r] of rows.sort((a,b)=>a[0]-b[0])){let tr=$('log').insertRow();for(let x of [t/4,...r])tr.insertCell().textContent=x}
  $('results').hidden=false;replay(frames,casts,hits,maxima);$('msg').textContent=$('score').textContent;$('results').scrollIntoView({behavior:'smooth'})
